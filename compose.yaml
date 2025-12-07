@@ -10,6 +10,13 @@ services:
       - ./.env
       - ./.env.local
     volumes:
-       - ./docker-volumes/db/:/usr/src/app/db/
-       - /opt/satisfactory/config/gamefiles/FactoryGame/Saved/Logs/FactoryGame.log:/home/steam/SatisfactoryDedicatedServer/FactoryGame/Saved/Logs/FactoryGame.log:ro
+       - type: bind
+         source: ./docker-volumes/db/
+         target: /usr/src/app/db/
+       - type: bind
+         source: /opt/satisfactory/config/gamefiles/FactoryGame/Saved/Logs/FactoryGame.log
+         target: /home/steam/SatisfactoryDedicatedServer/FactoryGame/Saved/Logs/FactoryGame.log
+         read_only: true
+         bind:
+             create_host_path: false
     restart: unless-stopped
