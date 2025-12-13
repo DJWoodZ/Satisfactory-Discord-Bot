@@ -14,9 +14,11 @@ services:
          source: ./docker-volumes/db/
          target: /usr/src/app/db/
        - type: bind
-         source: /opt/satisfactory/config/gamefiles/FactoryGame/Saved/Logs/FactoryGame.log
-         target: /home/steam/SatisfactoryDedicatedServer/FactoryGame/Saved/Logs/FactoryGame.log
+         source: /opt/satisfactory/config/gamefiles/FactoryGame/Saved/Logs/
+         target: /home/steam/SatisfactoryDedicatedServer/FactoryGame/Saved/Logs/
          read_only: true
          bind:
              create_host_path: false
+    extra_hosts:
+        - "host.docker.internal:host-gateway"
     restart: unless-stopped
